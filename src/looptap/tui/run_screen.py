@@ -394,9 +394,7 @@ class RunScreen(Screen[None]):
 
         if isinstance(widget, ViewWidget):
             self.app.push_screen(
-                ViewDetailsScreen(
-                    str(widget.border_title or ""), widget.view, widget.current
-                )
+                ViewDetailsScreen(widget.title, widget.view, widget.current)
             )
 
     def action_toggle_pause(self) -> None:

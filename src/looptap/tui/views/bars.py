@@ -24,9 +24,7 @@ class BarsWidget(ViewWidget[Bars | Histogram]):
     """
 
     def __init__(self, view: Bars | Histogram):
-        super().__init__()
-        self.view = view
-        self.border_title = view.title or view.metric
+        super().__init__(view, view.title or view.metric)
 
     def compose(self) -> ComposeResult:
         yield PlotextPlot()
