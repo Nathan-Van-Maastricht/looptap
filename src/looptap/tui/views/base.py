@@ -29,7 +29,14 @@ class ViewWidget[V](Vertical):
     COMPACT = False
     can_focus = True
     view: V
+    title: str
     current: str | None = None
+
+    def __init__(self, view: V, title: str):
+        super().__init__()
+        self.view = view
+        self.title = title
+        self.border_title = title
 
     def apply_reports(self, reports: list[Report]) -> None:
         pass
@@ -37,9 +44,7 @@ class ViewWidget[V](Vertical):
 
 class UnknownViewWidget(ViewWidget[UnknownView]):
     def __init__(self, view: UnknownView):
-        super().__init__()
-        self.view = view
-        self.border_title = view.kind
+        super().__init__(view, view.kind)
 
     def compose(self) -> ComposeResult:
         yield Static("This TUI doesn't support this view")

@@ -33,9 +33,9 @@ class PlotWidget(ViewWidget[Plot]):
     """
 
     def __init__(self, view: Plot):
-        super().__init__()
-        self.view = view
-        self.names = [series_name(s) for s in view.all_ys]
+        names = [series_name(s) for s in view.all_ys]
+        super().__init__(view, view.title or ", ".join(names))
+        self.names = names
         self.metrics = [series_metric(s) for s in view.all_ys]
         self.trackers = [
             RateTracker(s.window) if isinstance(s, Rate) else None for s in view.all_ys
@@ -43,8 +43,6 @@ class PlotWidget(ViewWidget[Plot]):
         self.sides: list[Side] = ["left"] * len(view.ys) + ["right"] * len(
             view.y_rights
         )
-        self.title = view.title or ", ".join(self.names)
-        self.border_title = self.title
         self.series = [
             (deque(maxlen=view.window), deque(maxlen=view.window)) for _ in self.names
         ]

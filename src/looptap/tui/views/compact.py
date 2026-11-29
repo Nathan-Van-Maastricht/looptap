@@ -33,9 +33,7 @@ class CompactWidget(ViewWidget[V]):
 
 class ValueWidget(CompactWidget[Value]):
     def __init__(self, view: Value):
-        super().__init__()
-        self.view = view
-        self.border_title = view.label or view.metric
+        super().__init__(view, view.label or view.metric)
 
     def apply_reports(self, reports: list[Report]) -> None:
         for report in reversed(reports):
@@ -46,9 +44,7 @@ class ValueWidget(CompactWidget[Value]):
 
 class RateWidget(CompactWidget[Rate]):
     def __init__(self, view: Rate):
-        super().__init__()
-        self.view = view
-        self.border_title = series_name(view)
+        super().__init__(view, series_name(view))
         self.tracker = RateTracker(view.window)
 
     def apply_reports(self, reports: list[Report]) -> None:
@@ -69,9 +65,7 @@ class RateWidget(CompactWidget[Rate]):
 
 class EMAWidget(CompactWidget[EMA]):
     def __init__(self, view: EMA):
-        super().__init__()
-        self.view = view
-        self.border_title = view.label or f"{view.metric} EMA"
+        super().__init__(view, view.label or f"{view.metric} EMA")
         self.tracker = EMATracker(view.decay)
 
     def apply_reports(self, reports: list[Report]) -> None:
@@ -91,9 +85,7 @@ class EMAWidget(CompactWidget[EMA]):
 
 class ETAWidget(CompactWidget[ETA]):
     def __init__(self, view: ETA):
-        super().__init__()
-        self.view = view
-        self.border_title = view.label or "ETA"
+        super().__init__(view, view.label or "ETA")
         self.recent: deque[tuple[float, float]] = deque(maxlen=view.window + 1)
         self.total: float | None = (
             None if isinstance(view.total, str) else float(view.total)
