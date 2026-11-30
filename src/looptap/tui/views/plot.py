@@ -24,7 +24,7 @@ from ..plotting import (
 )
 from .base import ViewWidget
 
-SIDE_AXES: tuple[tuple[Side, Axis], ...] = (("left", "y"), ("right", "y_right"))  # new
+SIDE_AXES: tuple[tuple[Side, Axis], ...] = (("left", "y"), ("right", "y_right"))
 
 
 class PlotWidget(ViewWidget[Plot]):
